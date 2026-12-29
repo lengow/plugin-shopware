@@ -83,8 +83,6 @@ class Shopware_Plugins_Backend_Lengow_Components_LengowMain
      * @var array Lengow Authorized IPs
      */
     private static $ipsLengow = array(
-        '127.0.0.1',
-        '10.0.4.150',
         '46.19.183.204',
         '46.19.183.217',
         '46.19.183.218',
@@ -195,15 +193,11 @@ class Shopware_Plugins_Backend_Lengow_Components_LengowMain
      */
     public static function checkWebservicesAccess($token, $shop = null)
     {
-        if (!(bool) LengowConfiguration::getConfig(LengowConfiguration::AUTHORIZED_IP_ENABLED)
-            && self::checkToken($token, $shop)
-        ) {
-            return true;
+        if ((bool) LengowConfiguration::getConfig(LengowConfiguration::AUTHORIZED_IP_ENABLED)) {
+            return self::checkIp();
         }
-        if (self::checkIp()) {
-            return true;
-        }
-        return false;
+
+        return self::checkToken($token, $shop);
     }
 
     /**
